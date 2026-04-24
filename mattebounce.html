@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Math Bounce</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #cce7ff;
+    }
+    #game {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      margin: 20px auto;
+      background: white;
+      border: 2px solid black;
+      overflow: hidden;
+    }
+    #ball {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+      bottom: 0;
+      left: 140px;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🎮 Math Bounce</h1>
+<p id="score">Score: 0</p>
+<p id="question"></p>
+
+<input id="answer" placeholder="Svar her">
+<button onclick="jump()">Hopp!</button>
+
+<div id="game">
+  <div id="ball"></div>
+</div>
+
+<script>
+let score = 0;
+let ballY = 0;
+let velocity = 0;
+let question;
+
+function newQuestion() {
+  let a = Math.floor(Math.random() * 10);
+  let b = Math.floor(Math.random() * 10);
+  question = a + b;
+  document.getElementById("question").innerText = a + " + " + b;
+}
+
+function jump() {
+  let input = parseInt(document.getElementById("answer").value);
+
+  if (input === question) {
+    velocity = 10;
+    score++;
+    document.getElementById("score").innerText = "Score: " + score;
+    document.getElementById("answer").value = "";
+    newQuestion();
+  } else {
+    alert("Feil svar! 😄");
+  }
+}
+
+function update() {
+  velocity -= 0.5;
+  ballY += velocity;
+
+  if (ballY < 0) {
+    ballY = 0;
+    velocity = 0;
+  }
+
+  document.getElementById("ball").style.bottom = ballY + "px";
+}
+
+setInterval(update, 30);
+
+newQuestion();
+</script>
+
+</body>
+</html>
